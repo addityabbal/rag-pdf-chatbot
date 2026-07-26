@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+*.egg-info/
+
+# Uploaded source PDFs and generated vector index — keep the repo light
+data/*.pdf
+chroma_db/
+
+# Eval run outputs
+eval/results/
+
+.DS_Store

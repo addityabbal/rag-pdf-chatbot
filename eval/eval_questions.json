@@ -1,0 +1,9 @@
+{
+  "_instructions": "Fill this in after you ingest your own PDF(s). Each entry is a question with the source file + page you KNOW contains the answer. run_eval.py checks whether retrieval actually surfaces that page in its top-k results -- this is a retrieval-quality metric, independent of whether the LLM's final answer is well-written.",
+  "_example_entry": {
+    "question": "What is the company's refund policy for annual plans?",
+    "expected_source": "terms-of-service.pdf",
+    "expected_page": 4
+  },
+  "questions": []
+}
