@@ -46,10 +46,14 @@ The end-to-end steps describe the live demo on adityabal.com, which answers abou
 
 - **Pipeline: Hand-rolled chunking, embedding, retrieval and prompting, no LangChain or LlamaIndex.** A framework would have shipped faster, but the point is to show I understand every step. Each stage is plain code I can explain line by line.
 - **Open-source embeddings: Local MiniLM (all-MiniLM-L6-v2), not an embeddings API.** Zero cost, no rate limits, works offline. The trade-off is retrieval quality, and it's the first thing I'd revisit.
+- **Open-source answers: The Claude API in a Streamlit interface.** It's meant to be cloned and run on your own PDFs. Streamlit keeps the whole app in Python next to the pipeline, with no front end to build, and Claude answers from a strict 'only from context, cite every claim' prompt, which is the core of the product.
+- **Live demo: Workers AI for embeddings and answers.** The live demo runs on the same Cloudflare account as the site, so it needs no third-party key and shares the free 10,000 neurons a day with the other demos. Local MiniLM and Chroma can't run inside a Worker, so hosted pieces replaced them.
 
 ### Which database, and why?
 
 - **Chroma (open source)** holds chunk embeddings, locally and persistently. It's a single-user local demo; a hosted vector database adds infrastructure and cost with no benefit at this scale.
+- **Vectorize (live)** holds the embeddings of the study guide's chunks. It sits next to Workers AI and D1 on the same account, reached through a binding with no extra service or key. For one fixed document, a hosted multi-tenant vector database would be cost and setup with no benefit.
+- **D1 (live)** holds each chunk's text and section heading, keyed by the same id as its vector. Vectorize holds vectors and small metadata, not full chunk text. One id joins the two, and D1 was already there for the demo guard.
 
 ### Why these design decisions?
 
@@ -58,6 +62,10 @@ The end-to-end steps describe the live demo on adityabal.com, which answers abou
 - **One fixed document in the live demo, no uploads.** There is no upload surface to secure.
 - **Retrieval is evaluated separately from answers.** A low hit rate means fix chunking or embeddings; a high hit rate with bad answers means fix the prompt.
 - **800-character chunks with 150 overlap in the open-source version.** MiniLM reads about 256 tokens, so 800 characters leaves headroom. It's a first guess, and the eval harness exists to replace it with data.
+
+### What AI did, and what I decided
+
+Claude Code helped write the code. My calls were to hand-roll the pipeline so I can explain every step, to make citations and the 'I don't know' threshold non-negotiable, and to evaluate retrieval separately from answer quality.
 
 ### What I'd change
 
