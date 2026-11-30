@@ -27,6 +27,46 @@ See [`docs/architecture.md`](docs/architecture.md) for the full diagram and
 decision log — chunking strategy, why local embeddings, why Chroma, why the
 hallucination guardrail exists, and what I'd change for a production version.
 
+<!-- how-i-built-it:start -->
+## How I built it
+
+The questions I'd expect with the laptop closed, answered. Also on [adityabal.com](https://adityabal.com/projects/pdf-rag-chatbot#how-i-built-it).
+
+The end-to-end steps describe the live demo on adityabal.com, which answers about one fixed document on Cloudflare Workers AI. This repo is the open-source version described under Architecture above.
+
+### How does it work, end to end?
+
+1. Ahead of time, a script split the study guide into 1,000-character chunks with 150 overlap, put their embeddings in a Vectorize index and their text in D1 under the same ids.
+2. A visitor asks a question of up to 400 characters, after the same guard as the other demos: origin check, per-IP limit, Turnstile, kill switch and daily cap.
+3. The question is embedded with bge-base-en-v1.5 on Workers AI, and Vectorize returns the 5 closest chunks.
+4. Their text and section headings are read from D1. If the best match scores below 0.45, the answer is flagged as low confidence.
+5. Llama 3.3 70B streams an answer that must cite the section behind every claim, with the sources and the confidence flag.
+
+### Why this stack?
+
+- **Pipeline: Hand-rolled chunking, embedding, retrieval and prompting, no LangChain or LlamaIndex.** A framework would have shipped faster, but the point is to show I understand every step. Each stage is plain code I can explain line by line.
+- **Open-source embeddings: Local MiniLM (all-MiniLM-L6-v2), not an embeddings API.** Zero cost, no rate limits, works offline. The trade-off is retrieval quality, and it's the first thing I'd revisit.
+
+### Which database, and why?
+
+- **Chroma (open source)** holds chunk embeddings, locally and persistently. It's a single-user local demo; a hosted vector database adds infrastructure and cost with no benefit at this scale.
+
+### Why these design decisions?
+
+- **Citations are mandatory.** Answers that can't be checked against the document aren't trustworthy enough to ship, even for a demo.
+- **A relevance threshold that flags weak matches.** An honest 'I don't know' beats a fluent wrong answer.
+- **One fixed document in the live demo, no uploads.** There is no upload surface to secure.
+- **Retrieval is evaluated separately from answers.** A low hit rate means fix chunking or embeddings; a high hit rate with bad answers means fix the prompt.
+- **800-character chunks with 150 overlap in the open-source version.** MiniLM reads about 256 tokens, so 800 characters leaves headroom. It's a first guess, and the eval harness exists to replace it with data.
+
+### What I'd change
+
+- Swap local embeddings for a stronger hosted model once volume justifies it, and re-run the evaluation before and after.
+- Add an LLM-as-judge pass for faithfulness and relevance, not just retrieval hit rate.
+- Move to a hosted vector database with a namespace per tenant.
+- Add OCR for scanned PDFs with no text layer.
+<!-- how-i-built-it:end -->
+
 ## Setup
 
 ```bash
