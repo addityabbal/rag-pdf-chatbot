@@ -1,0 +1,315 @@
+{
+  "_about": "Retrieval test set for the study guide behind the live demo (eval/corpus/vedas-geeta-study-guide.md, copied from adityabal/data/rag). Each question is worded the way a visitor might ask it, and 'evidence' lists short verbatim passages from the guide that each answer it on their own; the first is the main one, the rest are places where the guide repeats the answer. A retrieved chunk counts as a hit when it contains any of its evidence passages (compared after lowercasing and collapsing punctuation and markdown to spaces), so the labels don't depend on chunk size or chunk ids. 'section' is the heading the evidence sits under, for reading the results. 'out_of_scope' questions are not in the guide: they are scored only for the low-confidence flag, never for hit rate.",
+  "corpus": "eval/corpus/vedas-geeta-study-guide.md",
+  "questions": [
+    {
+      "id": "q01",
+      "difficulty": "easy",
+      "section": "1. What the Vedas are",
+      "question": "Which priest did the physical work of the Vedic sacrifice while muttering formulas?",
+      "evidence": [
+        "the *adhvaryu* priest performed the actions while muttering Yajus formulas",
+        "the *adhvaryu* priest mutters while performing the physical acts of the sacrifice"
+      ]
+    },
+    {
+      "id": "q02",
+      "difficulty": "medium",
+      "section": "3. The Vedic world: what is going on in these hymns",
+      "question": "Which later Indian idea grew out of the Vedic notion of cosmic order?",
+      "evidence": [
+        "It is the ancestor of the later word *dharma*",
+        "Rita is the ancestor of **dharma**",
+        "the successor of *rita*"
+      ]
+    },
+    {
+      "id": "q03",
+      "difficulty": "medium",
+      "section": "3. The Vedic world: what is going on in these hymns",
+      "question": "Who coined a term for treating each Vedic god as the supreme one while it is being praised?",
+      "evidence": [
+        "Max Müller named this feature"
+      ]
+    },
+    {
+      "id": "q04",
+      "difficulty": "easy",
+      "section": "5. The Rig Veda: structure and character",
+      "question": "Which book of the Rig Veda is devoted entirely to Soma?",
+      "evidence": [
+        "is entirely to **Soma Pavamana**",
+        "celebrated especially in the whole ninth book of the Rig Veda",
+        "the god of the whole ninth Mandala",
+        "The ninth Mandala consists of hymns to the pressing and purifying of Soma"
+      ]
+    },
+    {
+      "id": "q05",
+      "difficulty": "medium",
+      "section": "6.2 Rig Veda 10.129: The Hymn of Creation (*Nasadiya Sukta*)",
+      "question": "Does the Creation hymn say for certain that its overseer knows how the world began?",
+      "evidence": [
+        "The poem ends in open uncertainty, even about whether the overseer himself knows.",
+        "The Rig Veda's poet ends in honest agnosticism"
+      ]
+    },
+    {
+      "id": "q06",
+      "difficulty": "easy",
+      "section": "6.3 Rig Veda 10.90: The Hymn of the Primeval Man (*Purusha Sukta*)",
+      "question": "Where is the first mention of the four social classes in the Vedic texts?",
+      "evidence": [
+        "verse 12 is the earliest textual mention of the four social classes",
+        "The only direct Rig Vedic text for the four orders is 10.90.12"
+      ]
+    },
+    {
+      "id": "q07",
+      "difficulty": "medium",
+      "section": "6.5 Rig Veda 1.164: The riddle hymn of the seer Dirghatamas",
+      "question": "What do the two birds sitting in one tree stand for?",
+      "evidence": [
+        "the classic picture of the individual self who tastes the fruit of action and the Witness who merely watches"
+      ]
+    },
+    {
+      "id": "q08",
+      "difficulty": "medium",
+      "section": "6.6 Savitar, the Gayatri verse, and the theme of illumination",
+      "question": "What does the Gayatri mantra actually pray for?",
+      "evidence": [
+        "the prayer is not for cattle or sons but for *dhi*, insight or understanding",
+        "The Rig Veda's central prayer is to Savitar, the stimulating sun, for insight"
+      ]
+    },
+    {
+      "id": "q09",
+      "difficulty": "hard",
+      "section": "6.7 Rig Veda 7.59.12: the Tryambaka verse",
+      "question": "Which image of a peaceful death does the Mahamrityunjaya mantra use?",
+      "evidence": [
+        "The image of the ripe cucumber detaching naturally from its vine",
+        "From the Tryambaka verse's cucumber on the vine"
+      ]
+    },
+    {
+      "id": "q10",
+      "difficulty": "medium",
+      "section": "8A.1 Indra slays the Dragon (1.32): the founding myth",
+      "question": "Who was the dragon Indra killed, and what had it been holding back?",
+      "evidence": [
+        "The dragon (Vritra, \"the Encloser\") has held back the waters in the mountain",
+        "slayer of the dragon Vritra who held back the waters"
+      ]
+    },
+    {
+      "id": "q11",
+      "difficulty": "hard",
+      "section": "8A.2 Varuna and the sense of sin (7.86): a hymn of repentance",
+      "question": "What does the poet of the Varuna hymn blame for his wrongdoing?",
+      "evidence": [
+        "he assigns his wrongdoing to *seduction, thoughtlessness, wine, dice and anger*"
+      ]
+    },
+    {
+      "id": "q12",
+      "difficulty": "medium",
+      "section": "8A.6 The Gambler's lament (10.34)",
+      "question": "Is there a Rig Veda hymn about someone addicted to dice?",
+      "evidence": [
+        "The hymn is a first-person confession of addiction",
+        "10.34 (the gambler's lament)",
+        "hymns on Faith, on Dream-charms, on the Dice Gambler"
+      ]
+    },
+    {
+      "id": "q13",
+      "difficulty": "medium",
+      "section": "8A.8 The Frogs (7.103): a joke with a point",
+      "question": "What are the croaking frogs compared to in the Frogs hymn?",
+      "evidence": [
+        "are compared to priests chanting after a year of silence"
+      ]
+    },
+    {
+      "id": "q14",
+      "difficulty": "medium",
+      "section": "9.1 The Yajur Veda: the book of the ritual act",
+      "question": "How does the Black Yajur Veda differ from the White one?",
+      "evidence": [
+        "Yajur Veda** mixes formulas and explanatory prose in the same text"
+      ]
+    },
+    {
+      "id": "q15",
+      "difficulty": "hard",
+      "section": "9.1 The Yajur Veda: the book of the ritual act",
+      "question": "Who is being spoken to in the opening lines of the Yajur Veda?",
+      "evidence": [
+        "The speaker is addressing the *calves*"
+      ]
+    },
+    {
+      "id": "q16",
+      "difficulty": "hard",
+      "section": "9.2 The Sama Veda: the book of the song",
+      "question": "The Sama Veda text only has the words. Where were the melodies written down?",
+      "evidence": [
+        "which are recorded in separate song-books called *Ganas*"
+      ]
+    },
+    {
+      "id": "q17",
+      "difficulty": "medium",
+      "section": "9.4 Three Atharva hymns that matter for the Geeta",
+      "question": "In the Atharva Veda's Hymn to Earth, if the earth is the mother, who is the father?",
+      "evidence": [
+        "Parjanya is the father"
+      ]
+    },
+    {
+      "id": "q18",
+      "difficulty": "hard",
+      "section": "9.4 Three Atharva hymns that matter for the Geeta",
+      "question": "According to the Atharva Veda, which creator god did Time father?",
+      "evidence": [
+        "he was the father of Pragapati",
+        "that Time was the father of Prajapati"
+      ]
+    },
+    {
+      "id": "q19",
+      "difficulty": "medium",
+      "section": "Chapters 1 and 2: The crisis of Arjuna, and the Sankhya teaching",
+      "question": "What does Osho conclude from the blind king Dhritarashtra about where desire lives?",
+      "evidence": [
+        "Desire lives in the mind, not in the eyes"
+      ]
+    },
+    {
+      "id": "q20",
+      "difficulty": "medium",
+      "section": "Chapters 1 and 2: The crisis of Arjuna, and the Sankhya teaching",
+      "question": "Which Zen story does Osho tell about the temple a master would not show an emperor?",
+      "evidence": [
+        "A Japanese emperor visits the master Bankei's monastery of 500 monks"
+      ]
+    },
+    {
+      "id": "q21",
+      "difficulty": "hard",
+      "section": "Chapters 1 and 2: The crisis of Arjuna, and the Sankhya teaching",
+      "question": "Which psychologist does Osho use to argue that outward firmness can hide fear?",
+      "evidence": [
+        "Osho takes up Adler's psychology"
+      ]
+    },
+    {
+      "id": "q22",
+      "difficulty": "medium",
+      "section": "Chapter 4: Knowledge and action, the eternal teaching",
+      "question": "How does Osho interpret Krishna teaching the yoga to the Sun first?",
+      "evidence": [
+        "To say that Krishna told the Sun means he told *light* the first time",
+        "Osho reads the Sun as a symbol of light",
+        "Osho reads this as saying the teaching was given to *light*"
+      ]
+    },
+    {
+      "id": "q23",
+      "difficulty": "medium",
+      "section": "Chapter 5: Renunciation and selfless action",
+      "question": "Why don't great masters hand their disciples a ready-made conclusion, according to Osho?",
+      "evidence": [
+        "a conclusion that is lent is stale and dead"
+      ]
+    },
+    {
+      "id": "q24",
+      "difficulty": "hard",
+      "section": "Chapter 9: The royal knowledge, the royal secret",
+      "question": "Which book does Osho cite to argue that science has no view from nowhere?",
+      "evidence": [
+        "whose book *Personal Knowledge* is"
+      ]
+    },
+    {
+      "id": "q25",
+      "difficulty": "easy",
+      "section": "Chapter 10: The Vibhutis, the splendours",
+      "question": "What is the difference between a puzzle and a mystery for Osho?",
+      "evidence": [
+        "a puzzle is a mathematical problem that yields to effort"
+      ]
+    },
+    {
+      "id": "q26",
+      "difficulty": "medium",
+      "section": "Chapter 11: The Universal Form",
+      "question": "How does Osho reconcile effort with grace?",
+      "evidence": [
+        "a lake can't produce the rain, but it can make itself ready to receive it"
+      ]
+    },
+    {
+      "id": "q27",
+      "difficulty": "medium",
+      "section": "Chapter 12: The path of devotion",
+      "question": "What is the lesson of Bayazid and the bird trapped in a room?",
+      "evidence": [
+        "*the way that brought you in also takes you out*"
+      ]
+    },
+    {
+      "id": "q28",
+      "difficulty": "medium",
+      "section": "Chapter 14: The three Gunas",
+      "question": "Which Greek sceptic's dog story does Osho tell about waiting for certainty before acting?",
+      "evidence": [
+        "sees his own dog stuck in a ditch",
+        "Pyrrho and the dog in the ditch"
+      ]
+    },
+    {
+      "id": "q29",
+      "difficulty": "easy",
+      "section": "Chapter 16: The divine and demonic qualities",
+      "question": "What are the three gates to hell in the Geeta?",
+      "evidence": [
+        "the **three gates to hell**: lust, anger and greed"
+      ]
+    },
+    {
+      "id": "q30",
+      "difficulty": "hard",
+      "section": "Move 2: Criticism. Ritual religion pursued for rewards is not enough.",
+      "question": "What comparison does the Geeta use for how useful the Vedas are to someone who has seen Brahman?",
+      "evidence": [
+        "As much use as there is in a well when water floods everywhere"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "id": "o01",
+      "question": "Who won the 2011 Cricket World Cup?"
+    },
+    {
+      "id": "o02",
+      "question": "What is a good recipe for masala chai?"
+    },
+    {
+      "id": "o03",
+      "question": "How does the Buddha describe the Noble Eightfold Path?"
+    },
+    {
+      "id": "o04",
+      "question": "What does the Quran say about fasting during Ramadan?"
+    },
+    {
+      "id": "o05",
+      "question": "How do I reset my router password?"
+    }
+  ]
+}

@@ -112,6 +112,17 @@ This reports hit-rate@k: whether the page that actually contains the answer
 showed up in the top-k retrieved chunks. It's the fastest way to tell
 whether a bad answer is a retrieval problem or a prompting problem.
 
+For a reproducible benchmark that needs no ingestion, `eval/measure_retrieval.py`
+scores a fixed 30-question test set on the study guide behind the live demo,
+reporting hit rate@1/3/5 and MRR. On this repo's pipeline (MiniLM, 800-character
+chunks) it measures 87% hit rate@5 and MRR 0.76. Details, caveats and commands
+are in [`eval/RETRIEVAL_EVAL.md`](eval/RETRIEVAL_EVAL.md).
+
+```bash
+python -m eval.measure_retrieval --preset repo   # this repo's pipeline
+python -m eval.measure_retrieval --preset live   # live demo, needs Cloudflare credentials
+```
+
 ## Project structure
 
 ```
